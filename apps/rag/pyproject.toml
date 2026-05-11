@@ -1,0 +1,8 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra -q --strict-markers"
+markers = [
+    "integration: needs running services (postgres/redis/qdrant). Run with -m integration.",
+    "slow: heavy (loads ML models, hits LLM). Run with -m slow.",
+]
