@@ -1,0 +1,24 @@
+# Production stack — completed in Phase 2 when apps/rag has its Dockerfile and
+# is built/pushed to a registry. Phase 1 stub only.
+#
+# Per ARCHITECTURE_BLUEPRINT.md §7.2:
+#   - pre-built images from a registry (${RAG_IMAGE} etc.)
+#   - two networks: p26_internal (private) + server_app_network (external,
+#     owned by the reverse-proxy stack)
+#   - per-service deploy.resources.limits.memory
+#   - restart: unless-stopped everywhere
+#   - named volumes for stateful data
+#   - DB and cache NOT published on host ports
+
+services: {}
+
+networks:
+  p26_internal:
+    driver: bridge
+  server_app_network:
+    external: true
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:

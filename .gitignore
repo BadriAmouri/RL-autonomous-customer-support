@@ -1,0 +1,55 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Models / caches (HuggingFace, torch)
+.cache/
+.hf_cache/
+models/
+*.bin
+*.safetensors
+*.onnx
+
+# Runtime data
+apps/rag/data/reward_log.jsonl
+apps/rag/data/qdrant_local/
+
+# Docker volumes (only if bind-mounted)
+postgres_data/
+redis_data/
+qdrant_data/
+
+# Logs
+*.log
+logs/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Coverage
+.coverage
+coverage.xml
+htmlcov/

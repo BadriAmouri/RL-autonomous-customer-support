@@ -1,0 +1,54 @@
+# Aggressive — build context is the whole repo (Blueprint §7.4)
+
+# VCS / CI
+.git
+.github
+
+# Python
+__pycache__
+*.py[cod]
+.venv
+venv
+env
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.egg-info
+build
+dist
+
+# Env files (whitelist the example)
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs
+
+# Tests
+**/tests
+**/__tests__
+**/*.test.*
+
+# Docs (we don't need them at runtime)
+*.md
+**/*.md
+
+# Local compose
+docker-compose.yml
+docker-compose.override.yml
+
+# Caches and data
+.cache
+.hf_cache
+**/data/reward_log.jsonl
+postgres_data
+redis_data
+qdrant_data
