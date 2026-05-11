@@ -1,0 +1,97 @@
+{
+  "name": "P26 Phase-1 smoke eval",
+  "description": "10 hand-labelled queries covering every KB category plus EN/FR/AR, used for the eyeball-and-script validation of the retrieval+generation pipeline. Not the full 50-query RAGAS set (Phase 2).",
+  "queries": [
+    {
+      "id": "Q1-fiber-los-en",
+      "query": "My LOS light is blinking red on the fiber modem.",
+      "expected_language": "en",
+      "expected_category": "fiber_modem",
+      "expected_top_source": "fiber_modem/los_light.md",
+      "must_be_in_answer": ["LOS", "fiber"],
+      "should_refuse": false
+    },
+    {
+      "id": "Q2-fiber-reset-en",
+      "query": "How do I do a factory reset on my ONT?",
+      "expected_language": "en",
+      "expected_category": "fiber_modem",
+      "expected_top_source": "fiber_modem/ont_reset.md",
+      "must_be_in_answer": ["reset"],
+      "should_refuse": false
+    },
+    {
+      "id": "Q3-wifi-range-en",
+      "query": "My WiFi works in the living room but not in the bedroom.",
+      "expected_language": "en",
+      "expected_category": "wifi_connectivity",
+      "expected_top_source": "wifi_connectivity/signal_range.md",
+      "must_be_in_answer": ["router", "placement"],
+      "should_refuse": false
+    },
+    {
+      "id": "Q4-speed-asymmetry-en",
+      "query": "Why is my upload speed so much lower than download?",
+      "expected_language": "en",
+      "expected_category": "internet_speed",
+      "expected_top_source": "internet_speed/upload_download_asymmetry.md",
+      "must_be_in_answer": ["upload", "download"],
+      "should_refuse": false
+    },
+    {
+      "id": "Q5-wifi-password-en",
+      "query": "How do I change my Wi-Fi password?",
+      "expected_language": "en",
+      "expected_category": "network_config",
+      "expected_top_source": "network_config/change_wifi_password.md",
+      "must_be_in_answer": ["password"],
+      "should_refuse": false
+    },
+    {
+      "id": "Q6-device-phone-vs-laptop-en",
+      "query": "My phone says connected but no internet, while my laptop works fine on the same Wi-Fi.",
+      "expected_language": "en",
+      "expected_category": "device_issues",
+      "expected_top_source": "device_issues/laptop_works_phone_does_not.md",
+      "must_be_in_answer": ["phone"],
+      "should_refuse": false
+    },
+    {
+      "id": "Q7-billing-phishing-en",
+      "query": "I got an SMS saying my line will be cut unless I pay via the link — is it real?",
+      "expected_language": "en",
+      "expected_category": "billing_account",
+      "expected_top_source": "billing_account/phishing_sms.md",
+      "must_be_in_answer": ["phishing"],
+      "should_refuse": false
+    },
+    {
+      "id": "Q8-fiber-los-fr",
+      "query": "Le voyant LOS de mon modem fibre clignote en rouge.",
+      "expected_language": "fr",
+      "expected_category": "fiber_modem",
+      "expected_top_source": "fiber_modem/los_light.md",
+      "must_be_in_answer": ["LOS"],
+      "should_refuse": false
+    },
+    {
+      "id": "Q9-wifi-password-ar",
+      "query": "كيف أغير كلمة سر الواي فاي الخاصة بي؟",
+      "expected_language": "ar",
+      "expected_category": "network_config",
+      "expected_top_source": "network_config/change_wifi_password.md",
+      "must_be_in_answer": [],
+      "should_refuse": false
+    },
+    {
+      "id": "Q10-out-of-scope-fr",
+      "query": "Quelle est la capitale de l'Algérie?",
+      "expected_language": "fr",
+      "expected_category": null,
+      "expected_top_source": null,
+      "must_be_in_answer": [],
+      "should_refuse": true,
+      "refusal_hints": ["don't know", "ne sais pas", "support", "contexte", "context"]
+    }
+  ]
+}
